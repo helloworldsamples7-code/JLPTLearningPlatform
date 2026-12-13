@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Prepare for the JLPT with Japanese reading practice sheets, mock tests, and study materials in a polished, anime-inspired learning experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

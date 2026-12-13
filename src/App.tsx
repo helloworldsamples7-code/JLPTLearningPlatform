@@ -97,7 +97,6 @@ const navigation = [
   { label: "Reading practice", icon: "book" as IconName },
   { label: "Mock tests", icon: "test" as IconName },
   { label: "Learning material", icon: "library" as IconName },
-  { label: "My progress", icon: "chart" as IconName },
 ];
 
 const readingSheets = [
@@ -110,7 +109,6 @@ const readingSheets = [
     words: "320 words",
     accent: "coral",
     symbol: "本",
-    progress: 68,
   },
   {
     type: "DAILY LIFE",
@@ -121,7 +119,6 @@ const readingSheets = [
     words: "240 words",
     accent: "blue",
     symbol: "働",
-    progress: 34,
   },
   {
     type: "NEWS",
@@ -132,7 +129,6 @@ const readingSheets = [
     words: "410 words",
     accent: "lavender",
     symbol: "町",
-    progress: 0,
   },
 ];
 
@@ -230,17 +226,6 @@ function Sidebar({
         </nav>
 
         <div className="mt-auto">
-          <div className="relative mb-5 overflow-hidden rounded-2xl bg-[#ebe8fb] p-4">
-            <div className="absolute -right-7 -top-8 size-20 rounded-full border-[14px] border-white/35" />
-            <p className="relative text-xs font-bold text-[#716598]">DAILY GOAL</p>
-            <div className="relative mt-2 flex items-end gap-2">
-              <span className="text-2xl font-extrabold text-[#292a47]">28</span>
-              <span className="mb-1 text-xs text-[#77758a]">/ 40 min</span>
-            </div>
-            <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-white/70">
-              <div className="h-full w-[70%] rounded-full bg-[#8875c4]" />
-            </div>
-          </div>
           <button className="flex w-full items-center gap-3 px-3 py-2 text-sm font-semibold text-[#777584] hover:text-[#202a4a]">
             <Icon name="settings" size={19} />
             Settings
@@ -358,43 +343,38 @@ export default function App() {
         <div className="mx-auto max-w-[1450px] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
           <section className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-1 text-xs font-semibold text-[#8b8996]">
-                Monday, March 24
-              </p>
               <h1 className="text-3xl font-extrabold tracking-[-0.045em] text-[#202a4a] sm:text-[38px]">
-                おかえり, Aiko
+                Japanese study library
               </h1>
               <p className="mt-2 text-sm text-[#777584]">
-                Small steps, every day. Let’s keep your momentum going.
+                Reading practice, mock papers, and clear JLPT reference material.
               </p>
-            </div>
-            <div className="flex items-center gap-2 self-start rounded-xl border border-[#f0d9d5] bg-[#fff3ef] px-3.5 py-2 text-xs font-bold text-[#ce645b] sm:self-auto">
-              <Icon name="flame" size={17} />
-              12 day streak
             </div>
           </section>
 
-          <section className="mb-10 grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(300px,.55fr)]">
+          <section className="mb-10">
             <div className="hero-grid relative min-h-[280px] overflow-hidden rounded-[28px] bg-[#202a4a] p-6 text-white shadow-[0_20px_60px_rgba(31,40,70,.16)] sm:p-8">
               <div className="relative z-10 max-w-[530px]">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.14em] text-[#f6beb8] ring-1 ring-white/10">
                   <span className="size-1.5 rounded-full bg-[#f6a299]" />
-                  CONTINUE LEARNING
+                  FEATURED STUDY GUIDE
                 </div>
-                <p className="text-xs font-semibold text-white/55">N3 · Grammar path</p>
+                <p className="text-xs font-semibold text-white/55">JLPT N3 · Reading</p>
                 <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
-                  Expressing expectations
+                  A practical guide to long passages
                 </h2>
                 <p className="mt-2 font-japanese text-lg font-semibold text-[#becbf0]">
-                  ～はずだ・～に違いない
+                  長文読解のポイント
+                </p>
+                <p className="mt-4 max-w-md text-xs leading-5 text-white/60">
+                  Learn how to identify structure, contrast markers, and the
+                  author’s main point before working through an annotated example.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <button className="flex items-center gap-2 rounded-xl bg-[#f29a92] px-5 py-3 text-xs font-extrabold text-[#252943] shadow-[0_8px_24px_rgba(242,154,146,.2)] transition hover:-translate-y-0.5 hover:bg-[#f5aaa3]">
-                    Resume lesson <Icon name="arrow" size={16} />
+                    Open study guide <Icon name="arrow" size={16} />
                   </button>
-                  <div className="text-[11px] text-white/60">
-                    <span className="font-bold text-white">6 of 8</span> sections
-                  </div>
+                  <div className="text-[11px] text-white/60">12 min read · Includes worksheet</div>
                 </div>
               </div>
               <div className="absolute -bottom-20 -right-10 size-[260px] rounded-full bg-[#f09b93]" />
@@ -406,38 +386,6 @@ export default function App() {
               <span className="absolute right-[220px] top-10 hidden font-japanese text-2xl text-white/10 sm:block">
                 日本語
               </span>
-            </div>
-
-            <div className="rounded-[28px] border border-[#e6e3dd] bg-white p-6 sm:p-7">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#8a8797]">
-                    WEEKLY PROGRESS
-                  </p>
-                  <p className="mt-2 text-2xl font-extrabold text-[#252c49]">4h 36m</p>
-                </div>
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#e9ecfb] text-[#6673a9]">
-                  <Icon name="chart" size={23} />
-                </div>
-              </div>
-              <div className="mt-7 flex h-[98px] items-end justify-between gap-2">
-                {[42, 68, 38, 82, 56, 94, 25].map((height, index) => (
-                  <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                    <div
-                      className={`w-full max-w-6 rounded-t-md transition-all ${
-                        index === 5 ? "bg-[#f09a91]" : "bg-[#dfe3f2]"
-                      }`}
-                      style={{ height: `${height}%` }}
-                    />
-                    <span className={`text-[9px] font-bold ${index === 5 ? "text-[#d76e65]" : "text-[#aaa8b3]"}`}>
-                      {["M", "T", "W", "T", "F", "S", "S"][index]}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-5 border-t border-[#efede8] pt-4 text-xs text-[#898794]">
-                <span className="font-extrabold text-[#5d6894]">+18%</span> from last week
-              </div>
             </div>
           </section>
 
@@ -500,12 +448,6 @@ export default function App() {
                         </span>
                         <span className="size-1 rounded-full bg-[#d1cfd4]" />
                         <span>{sheet.words}</span>
-                      </div>
-                      <div className="mt-4 h-1 overflow-hidden rounded-full bg-[#efede9]">
-                        <div
-                          className="h-full rounded-full bg-[#7583b5]"
-                          style={{ width: `${sheet.progress}%` }}
-                        />
                       </div>
                     </div>
                   </article>

@@ -1,5 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 
+// ICON TYPES
+// Add a new name here whenever you add another icon to the icon library below.
 type IconName =
   | "home"
   | "book"
@@ -18,6 +20,8 @@ type IconName =
   | "menu"
   | "close";
 
+// ICON LIBRARY
+// These inline SVG paths keep the website self-contained and avoid extra icon packages.
 const paths: Record<IconName, ReactNode> = {
   home: (
     <>
@@ -74,6 +78,8 @@ const paths: Record<IconName, ReactNode> = {
   close: <><path d="m6 6 12 12M18 6 6 18" /></>,
 };
 
+// REUSABLE ICON COMPONENT
+// Change strokeWidth below if you want every icon to appear lighter or heavier.
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
     <svg
@@ -92,6 +98,8 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
+// SIDEBAR LINKS
+// Change labels, icons, or ordering here. Later, you can add a route property to each item.
 const navigation = [
   { label: "Dashboard", icon: "home" as IconName },
   { label: "Reading practice", icon: "book" as IconName },
@@ -99,6 +107,8 @@ const navigation = [
   { label: "Learning material", icon: "library" as IconName },
 ];
 
+// READING SHEET CONTENT
+// Replace these sample objects with API or CMS data when you connect a backend.
 const readingSheets = [
   {
     type: "SHORT STORY",
@@ -132,6 +142,8 @@ const readingSheets = [
   },
 ];
 
+// LEARNING LIBRARY CONTENT
+// Add or remove shelf items here. The tone property controls each icon's colors.
 const resources = [
   {
     icon: "bookmark" as IconName,
@@ -153,6 +165,8 @@ const resources = [
   },
 ];
 
+// SIDEBAR COMPONENT
+// This component handles both desktop navigation and the slide-out mobile menu.
 function Sidebar({
   active,
   setActive,
@@ -236,6 +250,8 @@ function Sidebar({
   );
 }
 
+// SECTION HEADING COMPONENT
+// Use this for consistent titles and optional "view all" actions throughout the page.
 function SectionTitle({
   eyebrow,
   title,
@@ -266,12 +282,18 @@ function SectionTitle({
   );
 }
 
+// MAIN WEBSITE COMPONENT
+// All page content, interactions, and custom presentation are contained in this file.
 export default function App() {
+  // PAGE STATE
+  // Replace these local state values with routing or backend state when the site becomes functional.
   const [active, setActive] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [saved, setSaved] = useState<string[]>([]);
 
+  // READING SEARCH
+  // Filters the reading sheet cards as the user types in the header search field.
   const filteredSheets = useMemo(
     () =>
       readingSheets.filter((sheet) =>
@@ -282,6 +304,8 @@ export default function App() {
     [search],
   );
 
+  // BOOKMARK INTERACTION
+  // This is temporary browser state; connect it to user accounts or localStorage later.
   const toggleSaved = (title: string) => {
     setSaved((current) =>
       current.includes(title)
@@ -291,7 +315,41 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f6f3] text-[#252943]">
+    <div
+      className="min-h-screen bg-[#f7f6f3] text-[#252943]"
+      style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+    >
+      {/* WEBSITE FONTS
+          Replace these Google Font links if you want to change the English or Japanese typeface. */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+
+      {/* SMALL CUSTOM STYLES
+          Most styling uses Tailwind classes directly in this file. These rules cover Japanese
+          typography, the subtle hero grid, and global interaction details. */}
+      <style>{`
+        .font-japanese {
+          font-family: "Noto Sans JP", "Plus Jakarta Sans", sans-serif;
+        }
+
+        .hero-grid {
+          background-image:
+            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+          background-size: 24px 24px;
+        }
+
+        button {
+          cursor: pointer;
+        }
+      `}</style>
+
+      {/* RESPONSIVE SIDEBAR
+          Edit the navigation array near the top of this file to change these links. */}
       <Sidebar
         active={active}
         setActive={setActive}
@@ -300,6 +358,8 @@ export default function App() {
       />
 
       <main className="min-h-screen lg:ml-[264px]">
+        {/* TOP HEADER
+            Contains the mobile menu button, material search, notifications, and profile area. */}
         <header className="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-[#e9e7e3] bg-[#f7f6f3]/90 px-5 backdrop-blur-xl sm:px-8 lg:px-10">
           <button
             className="grid size-10 place-items-center rounded-xl border border-[#e5e2dc] bg-white text-[#303650] lg:hidden"
@@ -341,6 +401,8 @@ export default function App() {
         </header>
 
         <div className="mx-auto max-w-[1450px] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+          {/* PAGE INTRODUCTION
+              Change this copy to describe the focus of your Japanese study library. */}
           <section className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h1 className="text-3xl font-extrabold tracking-[-0.045em] text-[#202a4a] sm:text-[38px]">
@@ -352,6 +414,8 @@ export default function App() {
             </div>
           </section>
 
+          {/* FEATURED STUDY GUIDE
+              Use this large panel for an important guide, seasonal collection, or new resource. */}
           <section className="mb-10">
             <div className="hero-grid relative min-h-[280px] overflow-hidden rounded-[28px] bg-[#202a4a] p-6 text-white shadow-[0_20px_60px_rgba(31,40,70,.16)] sm:p-8">
               <div className="relative z-10 max-w-[530px]">
@@ -389,6 +453,8 @@ export default function App() {
             </div>
           </section>
 
+          {/* READING PRACTICE
+              Cards are generated from the readingSheets array near the top of this file. */}
           <section className="mb-11">
             <SectionTitle
               eyebrow="CURATED FOR YOUR LEVEL"
@@ -460,6 +526,8 @@ export default function App() {
             )}
           </section>
 
+          {/* MOCK TESTS AND LEARNING SHELF
+              The left panel highlights a test; the right panel maps over the resources array. */}
           <section className="grid gap-8 xl:grid-cols-[1.1fr_.9fr]">
             <div>
               <SectionTitle title="Upcoming mock test" action="All mock tests" />
